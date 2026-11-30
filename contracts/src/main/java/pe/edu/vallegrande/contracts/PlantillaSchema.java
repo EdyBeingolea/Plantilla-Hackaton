@@ -46,7 +46,7 @@ public final class PlantillaSchema {
         return columns;
     }
 
-    public static boolean optionals(String table, String columns) {
+    public static boolean optional(String table, String columns) {
         return OPTIONAL_COLUMNS.getOrDefault(table, Set.of()).contains(columns);
     }
 
