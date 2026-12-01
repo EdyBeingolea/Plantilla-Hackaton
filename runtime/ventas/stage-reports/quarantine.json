@@ -1,0 +1,20 @@
+{
+  "schemaVersion" : 1,
+  "runId" : "ventas",
+  "stage" : "QUARANTINE",
+  "status" : "COMPLETED",
+  "startedAt" : "2026-12-01T01:11:48.966141028Z",
+  "completedAt" : "2026-12-01T01:11:49.300142413Z",
+  "durationMs" : 334,
+  "sparkJobs" : 1,
+  "rows" : 1,
+  "detail" : "1 filas en cuarentena",
+  "metrics" : {
+    "formats" : [ "csv", "parquet" ],
+    "outputTable" : "rechazados",
+    "rowsByTable" : {
+      "Dataset_clase" : 1
+    },
+    "rejectedRows" : 1
+  }
+}

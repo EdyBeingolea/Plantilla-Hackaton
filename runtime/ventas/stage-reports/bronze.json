@@ -1,0 +1,20 @@
+{
+  "schemaVersion" : 1,
+  "runId" : "ventas",
+  "stage" : "BRONZE",
+  "status" : "COMPLETED",
+  "startedAt" : "2026-12-01T01:11:45.643072742Z",
+  "completedAt" : "2026-12-01T01:11:48.095612970Z",
+  "durationMs" : 2449,
+  "sparkJobs" : 3,
+  "rows" : 34866,
+  "detail" : "Filas leídas: Dataset_clase 34866",
+  "metrics" : {
+    "inputFiles" : [ "Dataset_clase.csv" ],
+    "rowsByTable" : {
+      "Dataset_clase" : 34866
+    },
+    "totalRows" : 34866,
+    "tableCount" : 1
+  }
+}

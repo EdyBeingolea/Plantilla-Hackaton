@@ -66,6 +66,9 @@ public final class ParquetPublisher implements TableFormat {
                 message.addField(Types.optional(PrimitiveTypeName.INT32).named(field.name()));
             } else if (type instanceof DoubleType) {
                 message.addField(Types.optional(PrimitiveTypeName.DOUBLE).named(field.name()));
+            } else if (type instanceof DecimalType decimal) {
+                message.addField(Types.optional(PrimitiveTypeName.BINARY)
+                        .as(LogicalTypeAnnotation.decimalType(decimal.scale(), decimal.precision())).named(field.name()));
             } else if (type instanceof DateType) {
                 message.addField(Types.optional(PrimitiveTypeName.INT32).as(LogicalTypeAnnotation.dateType()).named(field.name()));
             } else {
@@ -86,6 +89,9 @@ public final class ParquetPublisher implements TableFormat {
             group.add(index, ((Number) value).intValue());
         } else if (type instanceof DoubleType) {
             group.add(index, ((Number) value).doubleValue());
+        } else if (type instanceof DecimalType) {
+            group.add(index, org.apache.parquet.io.api.Binary.fromConstantByteArray(
+                    ((java.math.BigDecimal) value).unscaledValue().toByteArray()));
         } else if (type instanceof DateType) {
             group.add(index, (int) ((LocalDate) value).toEpochDay());
         }

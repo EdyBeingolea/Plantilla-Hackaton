@@ -7,6 +7,7 @@ import pe.edu.vallegrande.contracts.QualityRule;
 
 import java.util.List;
 
+import static org.apache.spark.sql.functions.expr;
 import static org.apache.spark.sql.functions.col;
 import static pe.edu.vallegrande.sparkplantilla.validation.ValidationRules.rule;
 
@@ -21,15 +22,15 @@ public final class SaleValidator implements TableValidator {
 
     @Override
     public Dataset<Row> check(Dataset<Row> raw, ReferenceData references) {
-        Dataset<Row> joined = raw.join(references.plantilla().select(col("prod_catg"))) ;
-        return  ValidationRules.check(table(), joined, List.of(
-           rule(col("Quantity").isNotNull().and(col("Quantity").isNull()), QualityRule.CANTIDAD_INEXISTENTE)
-        ));
+        return ValidationRules.check(table(), raw, List.of(
+                rule(ValidationRules.invalidPositive(
+                        expr("try_cast(regexp_replace(trim(`Quantity`), '[,$]', '') AS INT)")),
+                        QualityRule.CANTIDAD_INEXISTENTE)));
     }
 
     @Override
     public Dataset<Row> silver(Dataset<Row> check) {
-        return null;
+        return ValidationRules.valid(check).select(ValidationRules.columns(PlantillaSchema.columns(table())));
     }
 
     @Override

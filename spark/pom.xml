@@ -13,6 +13,7 @@
     <modules>
         <module>spark-core</module>
         <module>spark-plantilla</module>
+        <module>job-sales</module>
     </modules>
 
     <dependencyManagement>
@@ -24,7 +25,7 @@
             </dependency>
             <dependency>
                 <groupId>pe.edu.vallegrande</groupId>
-                <artifactId>spark-academico</artifactId>
+                <artifactId>spark-plantilla</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

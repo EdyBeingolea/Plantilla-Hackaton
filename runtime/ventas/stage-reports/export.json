@@ -1,0 +1,29 @@
+{
+  "schemaVersion" : 1,
+  "runId" : "ventas",
+  "stage" : "EXPORT",
+  "status" : "COMPLETED",
+  "startedAt" : "2026-12-01T01:11:50.643347094Z",
+  "completedAt" : "2026-12-01T01:11:50.923068855Z",
+  "durationMs" : 280,
+  "sparkJobs" : 3,
+  "rows" : 5,
+  "detail" : "5 archivos publicados",
+  "metrics" : {
+    "formats" : [ "csv", "parquet", "json" ],
+    "summary" : {
+      "transacciones_limpias" : 34865,
+      "anios" : 2,
+      "unidades_vendidas" : 69818,
+      "ingresos_totales" : 22344548.00,
+      "costos_totales" : 20082954.00,
+      "ganancia_total" : 2261594.00
+    },
+    "rowsByTable" : {
+      "ventas_por_anio" : 2,
+      "ventas_por_categoria" : 3
+    },
+    "tables" : [ "ventas_por_anio", "ventas_por_categoria" ],
+    "fileCount" : 5
+  }
+}

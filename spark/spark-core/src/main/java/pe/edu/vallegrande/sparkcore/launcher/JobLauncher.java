@@ -9,6 +9,7 @@ import pe.edu.vallegrande.sparkcore.publication.JsonPublisher;
 import pe.edu.vallegrande.sparkcore.publication.S3RunPublisher;
 
 import java.nio.file.Path;
+import java.nio.file.Files;
 import java.util.Map;
 
 public final class JobLauncher {
@@ -17,14 +18,18 @@ public final class JobLauncher {
     }
 
     public static void launch(JobDefinition job, String[] args) {
-        if (args.length < 3 || args.length > 4) {
-            System.err.println("Uso: " + job.type().mainClass() + " <input-directory> <output-directory> <threshold> [spark-ui-seconds]");
+        if (args.length < 1 || args.length > 4) {
+            System.err.println("Uso: " + job.type().mainClass() + " [input-directory] [output-directory] [threshold] [spark-ui-seconds]");
             System.exit(WorkerProtocol.EXIT_FAILED);
         }
         int exitCode;
         try {
-            int uiSeconds = args.length == 4 ? Integer.parseInt(args[3]) : 0;
-            exitCode = run(job, Path.of(args[0]), Path.of(args[1]), Double.parseDouble(args[2]), uiSeconds, WorkerConfig.load());
+            Path input = Path.of(args.length > 0 ? args[0] : "data");
+            Path output = Path.of(args.length > 1 ? args[1] : "runtime/" + job.type().label());
+            double threshold = args.length > 2 ? Double.parseDouble(args[2]) : 0.05;
+            int uiSeconds = args.length > 3 ? Integer.parseInt(args[3]) : 0;
+            Files.createDirectories(output);
+            exitCode = run(job, input, output, threshold, uiSeconds, WorkerConfig.load());
         } catch (Exception error) {
             System.err.println("El job " + job.type().label() + " terminó con error: " + error.getMessage());
             error.printStackTrace();

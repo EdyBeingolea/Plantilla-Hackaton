@@ -1,0 +1,29 @@
+{
+  "schemaVersion" : 1,
+  "runId" : "ventas",
+  "stage" : "VALIDATION",
+  "status" : "COMPLETED",
+  "startedAt" : "2026-12-01T01:11:48.101637674Z",
+  "completedAt" : "2026-12-01T01:11:48.965509250Z",
+  "durationMs" : 864,
+  "sparkJobs" : 3,
+  "rows" : 34866,
+  "detail" : "34865 filas válidas y 1 observadas",
+  "metrics" : {
+    "rejected" : 1,
+    "received" : 34866,
+    "accepted" : 34865,
+    "tables" : {
+      "Dataset_clase" : {
+        "received" : 34866,
+        "accepted" : 34865,
+        "rejected" : 1
+      }
+    },
+    "reasons" : [ {
+      "table" : "Dataset_clase",
+      "reason" : "REGISTRO_DUPLICADO",
+      "rows" : 1
+    } ]
+  }
+}

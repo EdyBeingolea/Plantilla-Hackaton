@@ -1,0 +1,45 @@
+{
+  "rulesVersion" : "2.0.0",
+  "received" : 34866,
+  "accepted" : 34865,
+  "rejected" : 1,
+  "rejectedRatio" : 2.9E-5,
+  "maxRejectedRatio" : 0.05,
+  "published" : true,
+  "decision" : "Publicado: las filas válidas pasan a Gold y las observadas quedan en cuarentena",
+  "tables" : [ {
+    "table" : "Dataset_clase",
+    "received" : 34866,
+    "accepted" : 34865,
+    "rejected" : 1,
+    "rejectedRatio" : 2.9E-5,
+    "withinTolerance" : true
+  } ],
+  "dimensions" : {
+    "COMPLETITUD" : 0,
+    "VALIDEZ" : 0,
+    "UNICIDAD" : 1,
+    "INTEGRIDAD" : 0,
+    "CONSISTENCIA" : 0
+  },
+  "reasons" : [ {
+    "table" : "Dataset_clase",
+    "rule" : "REGISTRO_DUPLICADO",
+    "dimension" : "UNICIDAD",
+    "description" : "La clave del registro ya existe",
+    "rows" : 1
+  } ],
+  "checks" : [ {
+    "name" : "Rechazo en Dataset_clase",
+    "passed" : true,
+    "detail" : "1 de 34866 filas rechazadas (0.00 %); máximo 5.00 %"
+  }, {
+    "name" : "Tabla maestra Dataset_clase con datos validos ",
+    "passed" : true,
+    "detail" : "34865 filas validas"
+  }, {
+    "name" : "Conservación de filas",
+    "passed" : true,
+    "detail" : "recibidas = aceptadas + rechazadas (34866 = 34865 + 1)"
+  } ]
+}

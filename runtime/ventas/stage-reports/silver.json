@@ -1,0 +1,20 @@
+{
+  "schemaVersion" : 1,
+  "runId" : "ventas",
+  "stage" : "SILVER",
+  "status" : "COMPLETED",
+  "startedAt" : "2026-12-01T01:11:49.300569534Z",
+  "completedAt" : "2026-12-01T01:11:49.732790528Z",
+  "durationMs" : 432,
+  "sparkJobs" : 1,
+  "rows" : 34865,
+  "detail" : "34865 filas limpias en 1 tablas",
+  "metrics" : {
+    "totalRowsWritten" : 34865,
+    "formats" : [ "csv", "parquet" ],
+    "rowsByTable" : {
+      "Dataset_clase" : 34865
+    },
+    "tableCount" : 1
+  }
+}

@@ -6,25 +6,26 @@ import java.util.Set;
 
 public final class PlantillaSchema {
 
-    public static final String PLANTILLA = "plantilla";
+    public static final String PLANTILLA = "Dataset_clase";
 
     public static final List<String> TABLES = List.of(PLANTILLA);
 
     public static final Map<String, List<String>> COLUMNS = Map.of(
-            PLANTILLA, List.of("Customer Age", "Customer Gender", "Country", "State", "Product Category",
-                    "Sub Category", "Quantity", "Unit Cost", "Unit Price", "Cost", "Revenue", "Profitability")
+            PLANTILLA, List.of("Date", "Year", "Month", "Customer Age", "Customer Gender", "Country", "State",
+                    "Product Category", "Sub Category", "Quantity", "Unit Cost", "Unit Price", "Cost", "Revenue",
+                    "Profitability")
     );
 
-    public static final Map<String, List<String>> KEYS = Map.of(
-            PLANTILLA, List.of("Product Category")
-    );
+    public static final Map<String, List<String>> KEYS = Map.of(PLANTILLA, List.of("Date", "Year", "Month",
+            "Customer Age", "Customer Gender", "Country", "State", "Product Category", "Sub Category",
+            "Quantity", "Unit Cost", "Unit Price", "Cost", "Revenue", "Profitability"));
 
     public static final Map<String, Set<String>> OPTIONAL_COLUMNS = Map.of(
             PLANTILLA, Set.of("Date", "Year", "Month")
     );
 
 
-    public static final List<String> ATTENDANCE_STATES = List.of("P", "T", "F", "J");
+    public static final List<String> ATTENDANCE_STATES = List.of();
 
     public static final int MAX_COLUMNS_PER_TABLE = 200_000;
 

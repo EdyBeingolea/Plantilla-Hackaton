@@ -6,7 +6,7 @@ public enum JobType {
 
     PLANTILLA(
             "job-plantilla",
-            "pe.edu.vallegrande.job.plantilla.PlantillaJob",
+            "pe.edu.vallegrande.jobsales.SalesAnioJob",
             "plantilla",
             List.of("paises", "cantidades")
     );

@@ -1,0 +1,45 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>pe.edu.vallegrande</groupId>
+        <artifactId>spark</artifactId>
+        <version>1.0.0</version>
+    </parent>
+    <properties>
+        <job.main-class>pe.edu.vallegrande.jobsales.SalesAnioJob</job.main-class>
+    </properties>
+
+    <artifactId>sales-job</artifactId>
+
+    <dependencies>
+        <dependency>
+            <groupId>pe.edu.vallegrande</groupId>
+            <artifactId>contracts</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>pe.edu.vallegrande</groupId>
+            <artifactId>spark-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>pe.edu.vallegrande</groupId>
+            <artifactId>spark-plantilla</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

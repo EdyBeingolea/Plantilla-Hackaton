@@ -1,0 +1,28 @@
+{
+  "schemaVersion" : 1,
+  "runId" : "ventas",
+  "stage" : "GOLD",
+  "status" : "COMPLETED",
+  "startedAt" : "2026-12-01T01:11:49.738484142Z",
+  "completedAt" : "2026-12-01T01:11:50.641246554Z",
+  "durationMs" : 903,
+  "sparkJobs" : 4,
+  "rows" : 2,
+  "detail" : "2 años con ventas procesadas",
+  "metrics" : {
+    "primaryTable" : "ventas_por_anio",
+    "rowsByTable" : {
+      "ventas_por_anio" : 2,
+      "ventas_por_categoria" : 3
+    },
+    "summary" : {
+      "transacciones_limpias" : 34865,
+      "anios" : 2,
+      "unidades_vendidas" : 69818,
+      "ingresos_totales" : 22344548.00,
+      "costos_totales" : 20082954.00,
+      "ganancia_total" : 2261594.00
+    },
+    "tableCount" : 2
+  }
+}

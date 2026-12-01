@@ -1,0 +1,17 @@
+{
+  "received" : 34866,
+  "accepted" : 34865,
+  "rejected" : 1,
+  "tables" : {
+    "Dataset_clase" : {
+      "received" : 34866,
+      "accepted" : 34865,
+      "rejected" : 1
+    }
+  },
+  "reasons" : [ {
+    "table" : "Dataset_clase",
+    "reason" : "REGISTRO_DUPLICADO",
+    "rows" : 1
+  } ]
+}

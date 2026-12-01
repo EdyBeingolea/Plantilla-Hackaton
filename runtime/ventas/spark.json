@@ -1,0 +1,9 @@
+{
+  "applicationId" : "local-1796087505341",
+  "applicationName" : "Vallegrande Spark · plantilla · ventas",
+  "master" : "local[*]",
+  "sparkVersion" : "4.1.2",
+  "defaultParallelism" : 24,
+  "uiUrl" : "http://127.0.0.1:4040",
+  "startedAt" : "2026-12-01T01:11:44.938Z"
+}

@@ -1,0 +1,10 @@
+{
+  "published" : true,
+  "received" : 34866,
+  "accepted" : 34865,
+  "rejected" : 1,
+  "rejectedRatio" : 2.9E-5,
+  "maxRejectedRatio" : 0.05,
+  "goldRows" : 2,
+  "durationMs" : 5283
+}
